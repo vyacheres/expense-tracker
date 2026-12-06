@@ -11,11 +11,13 @@ const EMPTY = {
   comment: '',
 };
 
+/** Управляемая форма: value / onSubmit / onCancel приходят из App через props. */
 export function ExpenseForm({ value, onSubmit, onCancel }) {
   const formId = useId();
   const [fields, setFields] = useState(EMPTY);
   const [errors, setErrors] = useState({});
 
+  // Редактирование — подставляем текущие значения; создание — пустая форма.
   useEffect(() => {
     if (value) {
       setFields({
@@ -41,13 +43,13 @@ export function ExpenseForm({ value, onSubmit, onCancel }) {
   }
 
   function handleSubmit(event) {
-    event.preventDefault();
+    event.preventDefault(); // без перезагрузки страницы
     const result = validateExpenseForm(fields);
     if (!result.ok) {
-      setErrors(result.errors);
+      setErrors(result.errors); // ошибка у поля, запись не создаём
       return;
     }
-    onSubmit(result.values);
+    onSubmit(result.values); // отдаём валидные данные родителю
   }
 
   const isEdit = Boolean(value);

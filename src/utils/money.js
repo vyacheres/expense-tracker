@@ -1,4 +1,4 @@
-/** Convert rubles string/number to integer kopecks. Returns null if invalid. */
+/** Рубли из формы → целые копейки (для хранения без ошибок округления). */
 export function rublesToKopeks(raw) {
   if (raw === null || raw === undefined) return null;
   const normalized = String(raw).trim().replace(/\s/g, '').replace(',', '.');

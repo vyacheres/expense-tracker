@@ -10,6 +10,7 @@ function pluralOps(count) {
   return 'операций';
 }
 
+/** Итоги за месяц. Фильтр категории из списка сюда не передаётся. */
 export function ExpenseSummary({ items, month }) {
   const monthItems = month
     ? items.filter((item) => monthKeyFromIso(item.spentAt) === month)

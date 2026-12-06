@@ -2,6 +2,7 @@ import { MAX_AMOUNT_RUB, MAX_COMMENT_LENGTH, CATEGORIES } from '../constants';
 import { rublesToKopeks } from './money';
 import { isValidIsoDate } from './format';
 
+/** Проверка полей формы. При ошибке запись не сохраняется. */
 export function validateExpenseForm({ amount, category, spentAt, comment }) {
   const errors = {};
 
@@ -15,6 +16,7 @@ export function validateExpenseForm({ amount, category, spentAt, comment }) {
     } else if (/\.\d{3,}|,(\d{3,})/.test(trimmedAmount.replace(/\s/g, ''))) {
       errors.amount = 'Не больше двух знаков после запятой';
     } else {
+      // В данных храним копейки; 0 и отрицательные суммы запрещены.
       const kopeks = rublesToKopeks(trimmedAmount);
       if (kopeks === null) {
         errors.amount = 'Некорректная сумма';

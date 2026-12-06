@@ -1,5 +1,6 @@
 import { STORAGE_KEY } from '../constants';
 
+/** Читаем массив расходов из localStorage. Битый JSON → code: 'corrupt'. */
 export function loadExpenses() {
   try {
     if (typeof localStorage === 'undefined') {
@@ -8,7 +9,7 @@ export function loadExpenses() {
 
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw === null) {
-      return { ok: true, items: [], code: 'empty' };
+      return { ok: true, items: [], code: 'empty' }; // первый запуск — не ошибка
     }
 
     const parsed = JSON.parse(raw);
@@ -23,6 +24,7 @@ export function loadExpenses() {
   }
 }
 
+/** Пишем массив обратно. При ошибке не показываем ложное «сохранено». */
 export function saveExpenses(items) {
   try {
     if (typeof localStorage === 'undefined') {

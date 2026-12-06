@@ -9,6 +9,7 @@ function createId() {
   return `exp_${Date.now()}_${Math.random().toString(16).slice(2)}`;
 }
 
+/** Новые даты сверху; исходный массив не мутируем. */
 function sortByDateDesc(items) {
   return [...items].sort((a, b) => {
     if (a.spentAt === b.spentAt) {
@@ -18,11 +19,13 @@ function sortByDateDesc(items) {
   });
 }
 
+/** Хук: список расходов + CRUD + запись в localStorage. */
 export function useExpenses() {
   const [items, setItems] = useState([]);
   const [ready, setReady] = useState(false);
   const [storageError, setStorageError] = useState(null);
 
+  // Один раз при старте читаем данные из localStorage.
   useEffect(() => {
     const result = loadExpenses();
     if (!result.ok) {
@@ -34,6 +37,7 @@ export function useExpenses() {
     setReady(true);
   }, []);
 
+  // Сохраняем новый список в storage и в state. false = не удалось записать.
   const persist = useCallback((nextItems) => {
     const sorted = sortByDateDesc(nextItems);
     const result = saveExpenses(sorted);
@@ -48,6 +52,7 @@ export function useExpenses() {
 
   const addExpense = useCallback(
     (payload) => {
+      // Иммутабельно: новый массив = новая запись + старые items.
       const next = [
         {
           id: createId(),

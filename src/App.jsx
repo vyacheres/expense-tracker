@@ -17,6 +17,7 @@ const DEFAULT_FILTERS = {
   category: '',
 };
 
+/** Корневой компонент: UI-состояние + связь дочерних компонентов через props/callbacks. */
 export default function App() {
   const {
     items,
@@ -29,10 +30,11 @@ export default function App() {
     resetCorruptStorage,
   } = useExpenses();
 
+  // UI-состояние (сами расходы живут в useExpenses).
   const [view, setView] = useState('overview');
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   const [formOpen, setFormOpen] = useState(false);
-  const [editing, setEditing] = useState(null);
+  const [editing, setEditing] = useState(null); // null = создание, объект = редактирование
   const [pendingDelete, setPendingDelete] = useState(null);
   const [toast, setToast] = useState(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -50,6 +52,7 @@ export default function App() {
     return [...set].sort((a, b) => (a < b ? 1 : -1));
   }, [availableMonths, filters.month]);
 
+  // Месяц + категория + поиск применяются вместе (без учёта регистра).
   const filteredItems = useMemo(() => {
     const q = filters.query.trim().toLowerCase();
     return items.filter((item) => {
@@ -76,6 +79,7 @@ export default function App() {
     setFormOpen(true);
   }
 
+  // Callback из формы: создать или обновить запись.
   function handleSubmit(values) {
     const ok = editing ? updateExpense(editing.id, values) : addExpense(values);
     if (!ok) {
@@ -87,6 +91,7 @@ export default function App() {
     showToast('success', 'Расход сохранён', 'Изменения отображены в списке');
   }
 
+  // Удаление только после подтверждения в диалоге.
   function confirmDelete() {
     if (!pendingDelete) return;
     const ok = deleteExpense(pendingDelete.id);
