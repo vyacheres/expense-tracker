@@ -1,33 +1,22 @@
 import { MAX_AMOUNT_RUB, MAX_COMMENT_LENGTH, CATEGORIES } from '../constants';
-import { rublesToKopeks } from './money';
+import { parseRublesInput } from './money';
 import { isValidIsoDate } from './format';
 
 /** Проверка полей формы. При ошибке запись не сохраняется. */
 export function validateExpenseForm({ amount, category, spentAt, comment }) {
   const errors = {};
+  const { kopeks, error } = parseRublesInput(amount);
 
-  const trimmedAmount = String(amount ?? '').trim();
-  if (!trimmedAmount) {
+  if (error === 'empty') {
     errors.amount = 'Укажите сумму';
-  } else {
-    const normalized = trimmedAmount.replace(/\s/g, '').replace(',', '.');
-    if (!/^\d+([.,]\d+)?$/.test(trimmedAmount.replace(/\s/g, ''))) {
-      errors.amount = 'Сумма должна быть числом';
-    } else if (/\.\d{3,}|,(\d{3,})/.test(trimmedAmount.replace(/\s/g, ''))) {
-      errors.amount = 'Не больше двух знаков после запятой';
-    } else {
-      // В данных храним копейки; 0 и отрицательные суммы запрещены.
-      const kopeks = rublesToKopeks(trimmedAmount);
-      if (kopeks === null) {
-        errors.amount = 'Некорректная сумма';
-      } else if (kopeks <= 0) {
-        errors.amount = 'Укажите сумму больше 0';
-      } else if (kopeks > MAX_AMOUNT_RUB * 100) {
-        errors.amount = `Сумма не больше ${MAX_AMOUNT_RUB.toLocaleString('ru-RU')} ₽`;
-      } else if (!/^\d+(\.\d{1,2})?$/.test(normalized)) {
-        errors.amount = 'Не больше двух знаков после запятой';
-      }
-    }
+  } else if (error === 'number') {
+    errors.amount = 'Сумма должна быть числом';
+  } else if (error === 'precision') {
+    errors.amount = 'Не больше двух знаков после запятой';
+  } else if (kopeks <= 0) {
+    errors.amount = 'Укажите сумму больше 0';
+  } else if (kopeks > MAX_AMOUNT_RUB * 100) {
+    errors.amount = `Сумма не больше ${MAX_AMOUNT_RUB.toLocaleString('ru-RU')} ₽`;
   }
 
   if (!category) {
@@ -51,7 +40,7 @@ export function validateExpenseForm({ amount, category, spentAt, comment }) {
     ok: Object.keys(errors).length === 0,
     errors,
     values: {
-      amountKopeks: rublesToKopeks(trimmedAmount),
+      amountKopeks: kopeks,
       category,
       spentAt,
       comment: trimmedComment,

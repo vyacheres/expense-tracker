@@ -1,14 +1,18 @@
-/** Рубли из формы → целые копейки (для хранения без ошибок округления). */
-export function rublesToKopeks(raw) {
-  if (raw === null || raw === undefined) return null;
-  const normalized = String(raw).trim().replace(/\s/g, '').replace(',', '.');
-  if (!normalized) return null;
-  if (!/^\d+(\.\d{1,2})?$/.test(normalized)) return null;
-  const [rubPart, kopPart = ''] = normalized.split('.');
-  const rubles = Number(rubPart);
-  const kopeks = Number((kopPart + '00').slice(0, 2));
-  if (!Number.isFinite(rubles) || !Number.isFinite(kopeks)) return null;
-  return rubles * 100 + kopeks;
+/** Рубли из формы → целые копейки. */
+export function parseRublesInput(raw) {
+  const normalized = String(raw ?? '').trim().replace(/\s/g, '').replace(',', '.');
+  if (!normalized) return { kopeks: null, error: 'empty' };
+
+  const match = /^(\d+)(?:\.(\d+))?$/.exec(normalized);
+  if (!match) return { kopeks: null, error: 'number' };
+
+  const fraction = match[2] || '';
+  if (fraction.length > 2) return { kopeks: null, error: 'precision' };
+
+  const kopeks = Number(match[1]) * 100 + Number(fraction.padEnd(2, '0'));
+  if (!Number.isSafeInteger(kopeks)) return { kopeks: null, error: 'number' };
+
+  return { kopeks, error: null };
 }
 
 export function kopeksToRublesInput(kopeks) {

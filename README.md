@@ -1,26 +1,25 @@
-# Траты / Expense Tracker
+<div align="center">
 
-<p align="center">
-  <img src="public/favicon.svg" alt="Траты logo" width="72" height="72" />
-</p>
+# Expense Tracker
 
-<p align="center">
-  <strong>Track everyday spending. Search, filter, and see where your money goes.</strong>
-</p>
+<img src="public/favicon.svg" alt="Expense Tracker logo" width="64" height="64" />
 
-<p align="center">
-  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
-  <img alt="License" src="https://img.shields.io/badge/License-MIT-1B4332?style=for-the-badge" />
-</p>
+**A personal spending tracker with monthly totals, search, and filters.**
+
+`React` · `Vite` · `JavaScript` · `CSS`
+
+[English](#english) · [Русский](#russian)
+
+</div>
 
 ---
+<a id="english"></a>
 
 ## English
 
 ### Overview
 
-**Траты** is a lightweight personal expense tracker built with React.  
+**Expense Tracker** is a lightweight personal expense tracker built with React.
 Add spending records, search by comment, filter by month and category, and review monthly totals — all stored locally in the browser.
 
 ### Features
@@ -87,6 +86,15 @@ src/
 - Date and category are required
 - Comments are trimmed; max length 120
 
+### Manual test scenarios
+
+- Add an expense with `125,50` and a comment, then verify the list and monthly total.
+- Edit the amount and category, then reload the page to check persistence.
+- Search by comment, combine month and category filters, and reset them.
+- Cancel a deletion, then confirm it and verify the totals update.
+- Try an empty amount, `0`, `1,234`, and an amount above the limit. Verify the form shows an error.
+- Select a period with no matching expenses and check the empty state.
+
 ### Scope
 
 - No auth / accounts
@@ -95,6 +103,10 @@ src/
 - Data stays in the browser
 
 ---
+
+---
+
+<a id="russian"></a>
 
 ## Русский
 
@@ -167,6 +179,15 @@ src/
 - Дата и категория обязательны
 - Комментарий обрезается по краям (`trim`), максимум 120 символов
 
+### Ручная проверка сценариев
+
+- Добавьте расход `125,50` с комментарием и проверьте список и итог за месяц.
+- Измените сумму и категорию, затем обновите страницу и проверьте сохранение.
+- Проверьте поиск по комментарию, совместную работу фильтров и их сброс.
+- Отмените удаление, затем подтвердите его и проверьте пересчёт итогов.
+- Проверьте пустую сумму, `0`, `1,234` и сумму выше лимита. Форма должна показать ошибку.
+- Выберите период без подходящих расходов и проверьте пустое состояние.
+
 ### Ограничения
 
 - Без входа и регистрации
@@ -176,12 +197,8 @@ src/
 
 ---
 
-## Author
-
-**Vyacheslav Panyuhin**
-
 ---
 
-<p align="center">
-  <sub>Built with React · Vite</sub>
-</p>
+## Author
+
+Vyacheslav Panyuhin
